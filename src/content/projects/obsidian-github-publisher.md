@@ -11,15 +11,34 @@ tags:
   - notes
   - typescript
 ---
-**Obsidian GitHub Publisher** is a plugin for [Obsidian](https://obsidian.md/) that lets you automatically or manually publish selected notes and folders from your vault to a folder in a GitHub repository.
+**GitHub Publisher** is a plugin for [Obsidian](https://obsidian.md/) that lets you automatically or manually publish selected notes and folders from your vault to a folder in a GitHub repository.
 
 This plugin is ideal for publishing notes for use with a static site generator, or backing up part of your vault to GitHub.
 
 For more details on how you can use it to publish your notes, check here: [easily publish your Obsidian notes through GitHub](https://www.cyprien.io/posts/obsidian-github-publisher/).
 
+## Installation
+
+This plugin is not yet available in the official Obsidian Community Plugins list. You can install it using one of the methods below.
+
+### Using BRAT (recommended)
+
+1. Install [BRAT](https://github.com/TfTHacker/obsidian42-brat) from **Settings > Community Plugins > Browse**.
+2. Go to **Settings > Community Plugins > BRAT > Add Beta Plugin**.
+3. Paste the repository URL: `https://github.com/cyprieng/obsidian-github-publisher`.
+4. Click **Add Plugin**, then enable **GitHub Publisher** in your Community Plugins list.
+
+### Manual installation
+
+1. Download `main.js` and `manifest.json` from the [latest release](https://github.com/cyprieng/obsidian-github-publisher/releases).
+2. Create the folder `<your-vault>/.obsidian/plugins/github-publisher/`.
+3. Copy the downloaded files into that folder.
+4. Restart Obsidian (or reload plugins).
+5. Enable **GitHub Publisher** in **Settings > Community Plugins**.
+
 ## Features
 
-- **Selective publishing:** Choose specific notes and folders to export.
+- **Selective publishing:** Choose specific notes and folders to export, or use tags to automatically select files.
 - **Configurable destination:** Publish to any folder in any branch of your repository.
 - **Manual and automatic publishing:** Trigger export manually or on an interval.
 - **Overwrites remote folder:** The target folder in your repository will always match your selected local notes/folders.
@@ -40,7 +59,10 @@ Open the plugin settings from `Settings` → `GitHub Publisher`. Configure the f
 - **Branch:**  
   The branch to push changes to (default: `main`).
 
-- **Notes/folders to export:**  
+- **Publish files with given tags:**
+  Tags that mark files for publishing (e.g., `#publish`, `#note`). Any file containing at least one of these tags (in frontmatter or inline) will be published.
+
+- **Notes/folders to export:**
   The notes or folders you want to push to your repo.
 
 - **Publish interval (min):**  
